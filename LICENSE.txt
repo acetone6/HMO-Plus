@@ -1,0 +1,4 @@
+HMO-Plus
+Copyright (c) 2026 Allan Wissner
+
+Permission is granted to use and to copy this program, unmodified and free of charge, for personal, educational and research use, including posting it unmodified on institutional websites. Modification of the program or documentation, and any commercial sale, requires written permission from the author. The program is provided "as is", without warranty of any kind.
