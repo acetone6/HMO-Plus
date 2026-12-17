@@ -377,9 +377,9 @@ ed.onclick=e=>{if(!R)return;const r=ed.getBoundingClientRect(),x=e.clientX-r.lef
 function report(){if(!R){$("out").textContent="Draw a structure to begin.";return}
 const f=(v,d=4)=>(v<0?"":" ")+v.toFixed(d),L=[];
 L.push(R.ppp?"SCF-PPP calculation ("+(R.conv?"converged in "+R.iters+" iterations":"NOT converged")+"); energies in eV":R.om?"ω-technique calculation, ω = "+R.w+(R.conv?" (converged in "+(R.iters-1)+" iterations)":" (NOT converged)"):"Simple Hückel calculation");
-L.push("Atoms: "+R.n+"   π electrons: "+R.nel,"","Eigenvalues (x in E = α + xβ; positive = binding):");
+L.push("Atoms: "+R.n+"   π electrons: "+R.nel,"",R.ppp?"Orbital energies (eV; more negative = more strongly bound):":"Eigenvalues (x in E = α + xβ; positive = binding):");
 R.x.forEach((v,i)=>L.push(" "+String(i+1).padStart(2)+" "+f(R.ppp?-v:v,5)+"  occ "+R.occ[i].toFixed(2)+(i===R.homo?"  HOMO":i===R.homo+1?"  LUMO":"")));
-L.push("","Total π energy = "+f(R.E,5)+(R.ppp?" eV":" β"));if(R.de!==null)L.push("Delocalization energy = "+f(R.de)+" β  ("+f(R.de/R.n,4)+"/electron)");
+L.push("",(R.ppp?"Total π-electron energy (excludes core–core repulsion) = ":"Total π energy = ")+f(R.E,5)+(R.ppp?" eV":" β"));if(R.de!==null)L.push("Delocalization energy = "+f(R.de)+" β  ("+f(R.de/R.n,4)+"/electron)");
 L.push("","Atom  type   charge   free val.");R.t.forEach((t,i)=>L.push(String(i+1).padStart(3)+"   "+TN[t-1].padEnd(4)+" "+f(R.q[i],4)+"   "+f(R.F[i],4)));
 L.push("","Bond orders / lengths ("+(R.ppp?"L = k − h P":"L = "+PM.b3+" − "+PM.b4+" P")+", Å):");bonds.forEach(b=>L.push(" "+(b.a+1)+"–"+(b.b+1)+"  P = "+R.P[b.a][b.b].toFixed(4)+"   L = "+bl(b.a,b.b,R.P[b.a][b.b]).toFixed(3)));
 L.push("","Eigenvectors (rows = MOs, columns = atoms):");
